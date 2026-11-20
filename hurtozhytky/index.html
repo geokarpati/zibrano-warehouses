@@ -1,0 +1,878 @@
+<!doctype html>
+<html lang="uk" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ZIBRANO — каркасно-панельні гуртожитки під ключ</title>
+  <meta name="description" content="Проєктуємо, виготовляємо й монтуємо каркасно-панельні гуртожитки та житло для працівників. Власне архітектурне бюро, два виробничі майданчики в Україні, сейсмостійкість до 7 балів." />
+  <meta property="og:title" content="ZIBRANO — каркасно-панельні гуртожитки під ключ" />
+  <meta property="og:description" content="Гуртожитки для громад, підприємств і навчальних закладів. Каталог реалізованих проєктів і калькулятор площі й строків." />
+  <meta property="og:image" content="https://zibrano.info/hurtozhytky/assets/photos/hero.jpg" />
+  <meta property="og:url" content="https://zibrano.info/hurtozhytky/" />
+  <meta property="og:locale" content="uk_UA" />
+  <link rel="canonical" href="https://zibrano.info/hurtozhytky/" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#F4F4F2" />
+  <link rel="icon" type="image/png" href="assets/zibrano-favicon-64.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap&subset=cyrillic" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script src="../assets/zb.js"></script>
+
+  <style>
+    :root { --ease: cubic-bezier(.2,.8,.2,1); }
+    html { scroll-padding-top: 84px; }
+    body { background: #F4F4F2; color: #1C1C1C; font-family: Montserrat, system-ui, sans-serif; font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3 { text-wrap: balance; }
+
+    /* Блоки видимі одразу; при появі в полі зору лише м'яко підіймаються */
+    .js [data-reveal] { transform: translateY(18px); transition: transform .9s var(--ease); transition-delay: var(--d, 0ms); }
+    .js [data-reveal].in { transform: none; }
+
+    .card-hover { transition: transform .35s var(--ease), box-shadow .35s var(--ease); }
+    .card-hover:hover { transform: translateY(-4px); box-shadow: 0 2px 4px rgba(28,28,28,.05), 0 24px 48px -18px rgba(28,28,28,.22); }
+    .card-hover:hover .zoom { transform: scale(1.04); }
+    .zoom { transition: transform .8s var(--ease); }
+
+    input[type=range] { -webkit-appearance: none; appearance: none; height: 6px; border-radius: 999px; background: linear-gradient(90deg, #5CB85C var(--p, 20%), #DDDBD6 var(--p, 20%)); outline: none; }
+    input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; border-radius: 50%; background: #fff; border: 6px solid #5CB85C; box-shadow: 0 2px 8px rgba(28,28,28,.2); cursor: pointer; }
+    input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 6px solid #5CB85C; cursor: pointer; }
+    input[type=range]:focus-visible { box-shadow: 0 0 0 4px rgba(92,184,92,.3); }
+
+    dialog::backdrop { background: rgba(28,28,28,.55); backdrop-filter: blur(4px); }
+    dialog[open] { animation: pop .35s var(--ease); }
+    @keyframes pop { from { opacity: 0; transform: translateY(16px) scale(.98); } }
+
+    details > summary { list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+    details[open] .faq-icon { transform: rotate(45deg); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .js [data-reveal] { transform: none; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+
+<body class="font-sans">
+
+<!-- ============ ШАПКА ============ -->
+<header id="header" style="padding-top: env(safe-area-inset-top, 0px)" class="fixed inset-x-0 top-0 z-50 bg-paper/85 backdrop-blur-md border-b border-transparent transition-all duration-300">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-16 lg:h-[72px] flex items-center justify-between gap-6">
+    <a href="#top" class="flex items-center gap-2.5" aria-label="ZIBRANO — на головну">
+      <img src="assets/zibrano-icon.svg" alt="" class="h-9 w-auto" width="45" height="36" />
+      <span class="font-semibold tracking-[.28em] text-[1.05rem]">ZIBRANO</span>
+    </a>
+
+    <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-ink-500" aria-label="Основна навігація">
+      <a href="#projects" class="hover:text-ink transition">Проєкти</a>
+      <a href="#features" class="hover:text-ink transition">Переваги</a>
+      <a href="#calculator" class="hover:text-ink transition">Калькулятор</a>
+      <a href="#contact" class="hover:text-ink transition">Контакти</a>
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <a href="tel:+380676274344" class="hidden xl:flex items-center gap-2 whitespace-nowrap text-sm font-semibold">
+        <svg class="w-4 h-4 text-leaf-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        +38 (067) 627-43-44
+      </a>
+      <a href="#contact" class="hidden sm:inline-flex items-center whitespace-nowrap rounded-xl bg-leaf px-4 py-2.5 text-sm font-semibold text-ink hover:bg-leaf-600 transition">Замовити консультацію</a>
+      <button id="burger" class="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-lg hover:bg-paper-200" aria-label="Відкрити меню" aria-expanded="false" aria-controls="mobile-nav">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <div id="mobile-nav" class="md:hidden hidden border-t border-paper-line bg-paper">
+    <nav class="px-4 py-4 flex flex-col gap-1 text-base font-medium" aria-label="Мобільна навігація">
+      <a href="#projects" class="rounded-lg px-3 py-3 hover:bg-paper-200">Проєкти</a>
+      <a href="#features" class="rounded-lg px-3 py-3 hover:bg-paper-200">Переваги</a>
+      <a href="#calculator" class="rounded-lg px-3 py-3 hover:bg-paper-200">Калькулятор</a>
+      <a href="#contact" class="rounded-lg px-3 py-3 hover:bg-paper-200">Контакти</a>
+      <a href="#contact" class="mt-2 rounded-xl bg-leaf px-4 py-3 text-center font-semibold text-ink">Замовити консультацію</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ ПЕРШИЙ ЕКРАН ============ -->
+<section class="pt-24 sm:pt-28 lg:pt-32 pb-14 lg:pb-20">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+    <div class="lg:col-span-6" data-reveal>
+      <p class="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-ink-500 ring-1 ring-paper-line">
+        <span class="h-2 w-2 rounded-full bg-leaf"></span> Каркасно-панельне будівництво · B2B / B2G
+      </p>
+      <h1 class="mt-6 text-[2.1rem] leading-[1.12] sm:text-5xl lg:text-[3.3rem] font-bold tracking-tight">
+        Гуртожитки та житло для працівників <span class="text-leaf-700">під&nbsp;ключ за&nbsp;кілька місяців</span>
+      </h1>
+      <p class="mt-6 max-w-xl text-lg text-ink-500">
+        Проєктуємо, виготовляємо й монтуємо каркасно-панельні гуртожитки для громад, підприємств і навчальних закладів. Власне архітектурне бюро, два виробничі майданчики в Україні, монтаж цілий рік.
+      </p>
+      <div class="mt-8 flex flex-col sm:flex-row gap-3">
+        <a href="#projects" class="group inline-flex items-center justify-center gap-2 rounded-xl bg-leaf px-6 py-4 font-semibold text-ink hover:bg-leaf-600 transition">
+          Переглянути проєкти
+          <svg class="w-5 h-5 transition group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#calculator" class="inline-flex items-center justify-center rounded-xl bg-white px-6 py-4 font-semibold ring-1 ring-paper-line hover:ring-ink-400 transition">Оцінити площу й строки</a>
+      </div>
+      <dl class="mt-10 grid grid-cols-3 gap-4 sm:gap-8 max-w-lg border-t border-paper-line pt-7">
+        <div class="flex flex-col"><dt class="mt-1 text-xs sm:text-sm text-ink-500">сейсмостійкість</dt><dd class="order-first whitespace-nowrap text-xl sm:text-3xl font-bold">до 7 балів</dd></div>
+        <div class="flex flex-col"><dt class="mt-1 text-xs sm:text-sm text-ink-500">поверховість</dt><dd class="order-first whitespace-nowrap text-xl sm:text-3xl font-bold">1–4</dd></div>
+        <div class="flex flex-col"><dt class="mt-1 text-xs sm:text-sm text-ink-500">виробничі майданчики</dt><dd class="order-first whitespace-nowrap text-xl sm:text-3xl font-bold">2</dd></div>
+      </dl>
+    </div>
+
+    <figure class="lg:col-span-6 relative" data-reveal style="--d:120ms">
+      <div class="overflow-hidden rounded-[28px] shadow-lift aspect-[16/13] max-w-full">
+        <img src="assets/photos/hero.jpg" alt="Двоповерхові житлові будинки з темними металевими й цегляними фасадами та благоустроєним двором" class="h-full w-full object-cover" width="1280" height="1199" fetchpriority="high" />
+      </div>
+      <figcaption class="absolute left-4 bottom-4 sm:left-6 sm:bottom-6 flex items-center gap-3 rounded-2xl bg-white/95 backdrop-blur px-4 py-3 shadow-card">
+        <span class="grid h-9 w-9 place-items-center rounded-lg bg-leaf-50 text-leaf-700"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+        <span><span class="block text-xs text-ink-500">З каталогу реалізованих проєктів</span><span class="block text-sm font-semibold">Каркасно-панельна технологія ZIBRANO</span></span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ ДЛЯ КОГО ============ -->
+<section id="usecases" class="py-16 lg:py-24 bg-white">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl" data-reveal>
+      <p class="text-sm font-semibold uppercase tracking-wider text-leaf-700">Для кого це рішення</p>
+      <h2 class="mt-3 text-3xl sm:text-4xl font-bold tracking-tight">Житло для студентів, працівників та установ</h2>
+      <p class="mt-4 text-lg text-ink-500">Працюємо із забудовниками, підприємствами, громадами, навчальними закладами та інвесторами.</p>
+    </div>
+    <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4" id="usecase-grid"></div>
+  </div>
+</section>
+
+<!-- ============ ПРОЄКТИ ============ -->
+<section id="projects" class="py-16 lg:py-24">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6" data-reveal>
+      <div class="max-w-2xl">
+        <p class="text-sm font-semibold uppercase tracking-wider text-leaf-700">Каталог проєктів</p>
+        <h2 class="mt-3 text-3xl sm:text-4xl font-bold tracking-tight">Типові проєкти та концепції</h2>
+        <p class="mt-4 text-lg text-ink-500">Власне архітектурне бюро адаптує проєкт під вашу ділянку, кількість мешканців і формат проживання.</p>
+      </div>
+      <div class="flex flex-wrap gap-2" role="tablist" aria-label="Фільтр проєктів" id="project-filters">
+        <button type="button" role="tab" aria-selected="true" data-filter="all" class="filter-btn">Усі</button>
+        <button type="button" role="tab" aria-selected="false" data-filter="built" class="filter-btn">Реалізовані</button>
+        <button type="button" role="tab" aria-selected="false" data-filter="concept" class="filter-btn">Концепції</button>
+      </div>
+    </div>
+    <div id="project-grid" class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"></div>
+    <noscript><p class="mt-8 text-ink-500">Увімкніть JavaScript, щоб переглянути каталог, або зателефонуйте: +38 (067) 627-43-44.</p></noscript>
+  </div>
+</section>
+
+<!-- ============ ТЕХНОЛОГІЯ ТА ПЕРЕВАГИ ============ -->
+<section id="features" class="py-16 lg:py-24 bg-white">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="max-w-3xl" data-reveal>
+      <p class="text-sm font-semibold uppercase tracking-wider text-leaf-700">Наша технологія</p>
+      <h2 class="mt-3 text-3xl sm:text-4xl font-bold tracking-tight">Каркасно-панельна конструкція заводської точності</h2>
+      <p class="mt-4 text-lg text-ink-500">Стінові, міжповерхові й покрівельні панелі виготовляємо в цеху та привозимо на об'єкт готовими до монтажу.</p>
+    </div>
+
+    <div class="mt-12 grid lg:grid-cols-12 gap-6 lg:gap-10" data-reveal>
+      <div class="lg:col-span-4 flex lg:flex-col gap-2 overflow-x-auto pb-2 -mx-4 px-4 lg:mx-0 lg:px-0 lg:overflow-visible snap-x" role="tablist" aria-label="Переваги" id="feature-tabs"></div>
+      <div class="lg:col-span-8 grid sm:grid-cols-5 gap-6 rounded-3xl bg-paper p-6 sm:p-8 ring-1 ring-paper-line">
+        <div id="feature-panel" class="sm:col-span-3 min-w-0" role="tabpanel" aria-live="polite"></div>
+        <figure class="sm:col-span-2">
+          <img src="assets/photos/tech-panel.jpg" alt="Стінова каркасна панель у розрізі: дерев'яний каркас, утеплювач, обшивка й фасадне облицювання" class="w-full rounded-2xl bg-white object-contain aspect-[5/4]" width="978" height="792" loading="lazy" />
+          <figcaption class="mt-2 text-xs text-ink-500">Стінова панель у розрізі</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ЯК МИ ПРАЦЮЄМО ============ -->
+<section class="py-16 lg:py-24">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-center">
+    <div class="lg:col-span-5" data-reveal>
+      <p class="text-sm font-semibold uppercase tracking-wider text-leaf-700">Як ми працюємо</p>
+      <h2 class="mt-3 text-3xl sm:text-4xl font-bold tracking-tight">Проєкт, виробництво й монтаж в одних руках</h2>
+      <ol class="mt-8 space-y-5">
+        <li class="flex gap-4"><span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-leaf-50 text-sm font-bold text-leaf-700 ring-1 ring-leaf-100">1</span><div><h3 class="font-semibold">Архітектура</h3><p class="mt-1 text-ink-500">Власне бюро адаптує типовий проєкт або розробляє новий під ділянку й формат проживання.</p></div></li>
+        <li class="flex gap-4"><span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-leaf-50 text-sm font-bold text-leaf-700 ring-1 ring-leaf-100">2</span><div><h3 class="font-semibold">Інженерія</h3><p class="mt-1 text-ink-500">Розрахунок конструкцій, зокрема на сейсмічність до 7 балів, і прогнозований кошторис.</p></div></li>
+        <li class="flex gap-4"><span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-leaf-50 text-sm font-bold text-leaf-700 ring-1 ring-leaf-100">3</span><div><h3 class="font-semibold">Виробництво</h3><p class="mt-1 text-ink-500">Панелі виготовляються на двох майданчиках в Україні з повним контролем якості.</p></div></li>
+        <li class="flex gap-4"><span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-leaf-50 text-sm font-bold text-leaf-700 ring-1 ring-leaf-100">4</span><div><h3 class="font-semibold">Доставка й монтаж</h3><p class="mt-1 text-ink-500">Готові до монтажу системи на об'єкті, зведення цілий рік без сезонних затримок.</p></div></li>
+      </ol>
+    </div>
+    <figure class="lg:col-span-7" data-reveal style="--d:120ms">
+      <img src="assets/photos/about.jpg" alt="Виробничий цех: працівники збирають дерев'яні каркаси стінових панелей" class="w-full rounded-[28px] object-cover aspect-[16/10] shadow-card" width="1200" height="747" loading="lazy" />
+      <figcaption class="mt-3 text-sm text-ink-500">Збирання каркасів стінових панелей у цеху ZIBRANO</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ КАЛЬКУЛЯТОР ============ -->
+<section id="calculator" class="py-16 lg:py-24 bg-white">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl" data-reveal>
+      <p class="text-sm font-semibold uppercase tracking-wider text-leaf-700">Калькулятор</p>
+      <h2 class="mt-3 text-3xl sm:text-4xl font-bold tracking-tight">Попередня оцінка площі та строків</h2>
+      <p class="mt-4 text-lg text-ink-500">Площа на мешканця взята з наших реалізованих проєктів. Точний кошторис підготуємо після брифу.</p>
+    </div>
+
+    <form id="estimator" class="mt-12 grid lg:grid-cols-12 gap-6 lg:gap-8" data-reveal onsubmit="return false">
+      <div class="lg:col-span-7 rounded-3xl bg-paper p-6 sm:p-8 ring-1 ring-paper-line space-y-8">
+        <div>
+          <div class="flex items-center justify-between gap-4">
+            <label for="est-people" class="font-semibold">Кількість мешканців</label>
+            <div class="flex items-center gap-2">
+              <input id="est-people-num" type="number" min="10" max="500" step="2" value="48" inputmode="numeric" class="w-24 rounded-lg border border-paper-line bg-white px-3 py-2 text-right font-semibold focus:border-leaf focus:ring-2 focus:ring-leaf/30 outline-none" aria-label="Кількість мешканців, число" />
+              <span class="text-sm text-ink-500">осіб</span>
+            </div>
+          </div>
+          <input id="est-people" type="range" min="10" max="500" step="2" value="48" class="mt-5 w-full" />
+          <div class="mt-2 flex justify-between text-xs text-ink-500"><span>10</span><span>125</span><span>250</span><span>375</span><span>500</span></div>
+        </div>
+
+        <fieldset>
+          <legend class="font-semibold">Формат проживання</legend>
+          <div class="mt-4 grid gap-3 sm:grid-cols-3" id="est-formats"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend class="font-semibold">Поверховість</legend>
+          <div class="mt-4 grid grid-cols-2 gap-2 rounded-xl bg-white p-1.5 ring-1 ring-paper-line" id="est-floors"></div>
+          <p class="mt-2 text-sm text-ink-500">3–4 поверхи потребують додаткових протипожежних рішень.</p>
+        </fieldset>
+      </div>
+
+      <aside class="lg:col-span-5 lg:sticky lg:top-24 self-start rounded-3xl bg-leaf-50 p-6 sm:p-8 ring-1 ring-leaf-100" aria-live="polite">
+        <p class="text-sm text-ink-500">Орієнтовна загальна площа</p>
+        <p class="mt-1 text-[1.7rem] sm:text-[2rem] font-bold tracking-tight tabular-nums" id="res-area">—</p>
+        <p class="mt-1 text-sm text-ink-500" id="res-per-place"></p>
+
+        <dl class="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-leaf-100 tabular-nums">
+          <div class="bg-white p-4"><dt class="text-xs text-ink-500">Під ключ</dt><dd class="mt-1 text-xl font-bold" id="res-time">—</dd></div>
+          <div class="bg-white p-4"><dt class="text-xs text-ink-500">Будинків</dt><dd class="mt-1 text-xl font-bold" id="res-units">—</dd></div>
+        </dl>
+
+        <div class="mt-4 rounded-xl bg-white p-4 text-sm">
+          <span class="text-ink-500">Схожий проєкт з каталогу:</span>
+          <button type="button" id="res-similar" class="mt-1 block text-left font-semibold text-leaf-700 underline decoration-leaf/40 underline-offset-4 hover:decoration-leaf"></button>
+        </div>
+
+        <button type="button" id="est-cta" class="mt-6 w-full inline-flex items-center justify-center gap-2 rounded-xl bg-leaf px-6 py-4 font-semibold text-ink hover:bg-leaf-600 transition">
+          Отримати точний кошторис
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+        <p class="mt-3 text-xs text-ink-500">Вартість розрахуємо після заявки: вона залежить від ділянки, мереж і комплектації.</p>
+      </aside>
+    </form>
+  </div>
+</section>
+
+<!-- ============ РЕАЛІЗОВАНІ ОБ'ЄКТИ ============ -->
+<section id="cases" class="py-16 lg:py-24">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl" data-reveal>
+      <p class="text-sm font-semibold uppercase tracking-wider text-leaf-700">Реалізовані об'єкти</p>
+      <h2 class="mt-3 text-3xl sm:text-4xl font-bold tracking-tight">Збудовано за технологією ZIBRANO</h2>
+    </div>
+    <div id="case-grid" class="mt-12 grid gap-6"></div>
+
+    <h3 class="mt-14 text-xl font-bold" data-reveal>Будинки за типовими проєктами</h3>
+    <p class="mt-2 text-ink-500" data-reveal>Фото збудованих об'єктів. Натисніть, щоб побачити план і характеристики.</p>
+    <div id="built-grid" class="mt-6 grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4"></div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="py-16 lg:py-24 bg-white">
+  <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+    <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-center" data-reveal>Часті запитання</h2>
+    <div class="mt-10 divide-y divide-paper-line rounded-2xl ring-1 ring-paper-line" data-reveal>
+      <details class="p-6">
+        <summary class="flex cursor-pointer items-center justify-between gap-4 font-semibold">Чи можна будувати гуртожитки на 3–4 поверхи?<span class="faq-icon text-2xl text-leaf-700 transition">+</span></summary>
+        <p class="mt-3 text-ink-500">Так. Вартість таких будівель зростає орієнтовно на 150 $/м² через додаткові протипожежні рішення. Тип 3 з нашого каталогу — триповерховий: монолітний перший поверх і дерев'яний каркас вище.</p>
+      </details>
+      <details class="p-6">
+        <summary class="flex cursor-pointer items-center justify-between gap-4 font-semibold">Чи підходить каркасний будинок для сейсмічних регіонів?<span class="faq-icon text-2xl text-leaf-700 transition">+</span></summary>
+        <p class="mt-3 text-ink-500">Легкий каркас гнучко працює під навантаженнями. Конструкції розраховуємо на сейсмічність до 7 балів.</p>
+      </details>
+      <details class="p-6">
+        <summary class="flex cursor-pointer items-center justify-between gap-4 font-semibold">Чи можна використати житловий проєкт як гуртожиток?<span class="faq-icon text-2xl text-leaf-700 transition">+</span></summary>
+        <p class="mt-3 text-ink-500">Так. Наприклад, будинок Тип 1 розрахований на 36 мешканців у квартирах і до 48 осіб у форматі гуртожитку.</p>
+      </details>
+      <details class="p-6">
+        <summary class="flex cursor-pointer items-center justify-between gap-4 font-semibold">Що входить у «під ключ»?<span class="faq-icon text-2xl text-leaf-700 transition">+</span></summary>
+        <p class="mt-3 text-ink-500">Архітектура, інженерія, виробництво, доставка й монтаж — однією командою. Від замовника потрібні ділянка, технічні умови на підключення та бриф щодо кількості й складу мешканців.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ЗАЯВКА ============ -->
+<section id="contact" class="py-16 lg:py-24">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 lg:gap-12">
+    <div class="lg:col-span-5" data-reveal>
+      <p class="text-sm font-semibold uppercase tracking-wider text-leaf-700">Заявка на розрахунок</p>
+      <h2 class="mt-3 text-3xl sm:text-4xl font-bold tracking-tight">Отримайте кошторис і планування під ваш об'єкт</h2>
+      <ul class="mt-8 space-y-4 text-ink-500">
+        <li class="flex gap-3"><svg class="mt-0.5 w-5 h-5 shrink-0 text-leaf-700" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Підберемо проєкт із каталогу або запропонуємо новий</li>
+        <li class="flex gap-3"><svg class="mt-0.5 w-5 h-5 shrink-0 text-leaf-700" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Порахуємо бюджет для потрібної кількості місць і поверховості</li>
+        <li class="flex gap-3"><svg class="mt-0.5 w-5 h-5 shrink-0 text-leaf-700" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Підкажемо строки з урахуванням виробництва й монтажу</li>
+      </ul>
+      <div class="mt-10 rounded-2xl bg-white p-5 ring-1 ring-paper-line text-sm space-y-3">
+        <p class="font-semibold">ТОВ «ЗІБРАНО»</p>
+        <p><span class="text-ink-500">Телефон:</span> <a href="tel:+380676274344" class="font-semibold select-all hover:text-leaf-700">+38 (067) 627-43-44</a></p>
+        <p><span class="text-ink-500">E-mail:</span> <a href="mailto:sales@zibrano.com.ua" class="font-semibold select-all hover:text-leaf-700">sales@zibrano.com.ua</a></p>
+        <p><span class="text-ink-500">Viber / Telegram:</span> <span class="font-semibold select-all">+38 (093) 760-13-26</span></p>
+        <p class="text-ink-500">90100, Закарпатська обл., м.&nbsp;Іршава, вул.&nbsp;Карпатської Січі, 29/2</p>
+        <div class="flex flex-wrap gap-2 pt-1">
+          <a href="viber://chat?number=%2B380937601326" class="rounded-lg bg-paper px-3 py-2 text-xs font-semibold ring-1 ring-paper-line hover:bg-leaf transition">Viber</a>
+          <a href="https://t.me/+380937601326" target="_blank" rel="noopener" class="rounded-lg bg-paper px-3 py-2 text-xs font-semibold ring-1 ring-paper-line hover:bg-leaf transition">Telegram</a>
+          <a href="https://wa.me/380733676598" target="_blank" rel="noopener" class="rounded-lg bg-paper px-3 py-2 text-xs font-semibold ring-1 ring-paper-line hover:bg-leaf transition">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="lg:col-span-7" data-reveal style="--d:120ms">
+      <form id="lead-form" class="rounded-3xl bg-white p-6 sm:p-10 shadow-card ring-1 ring-paper-line" novalidate>
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label for="f-name" class="text-sm font-semibold">Ім'я <span class="text-leaf-700">*</span></label>
+            <input id="f-name" name="name" required autocomplete="name" class="field mt-2" placeholder="Олександр" />
+            <p class="err hidden mt-1 text-xs text-red-700">Вкажіть, як до вас звертатися</p>
+          </div>
+          <div>
+            <label for="f-phone" class="text-sm font-semibold">Телефон <span class="text-leaf-700">*</span></label>
+            <input id="f-phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel" class="field mt-2" placeholder="+380 __ ___ __ __" />
+            <p class="err hidden mt-1 text-xs text-red-700">Перевірте номер телефону</p>
+          </div>
+          <div class="sm:col-span-2">
+            <label for="f-people" class="text-sm font-semibold">Кількість людей для розміщення</label>
+            <input id="f-people" name="people" type="number" min="1" inputmode="numeric" class="field mt-2" placeholder="Наприклад, 48" />
+          </div>
+          <div class="sm:col-span-2">
+            <label for="f-comment" class="text-sm font-semibold">Коментар</label>
+            <textarea id="f-comment" name="comment" rows="4" class="field mt-2 resize-y" placeholder="Регіон, тип об'єкта, бажані строки, наявність мереж…"></textarea>
+          </div>
+          <!-- honeypot проти ботів -->
+          <input type="text" name="company_site" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+        </div>
+        <label class="mt-5 flex items-start gap-3 text-sm text-ink-500">
+          <input id="f-consent" type="checkbox" name="consent" required class="mt-0.5 h-4 w-4 accent-[#5CB85C]" />
+          <span>Погоджуюсь з <a href="../polityka-konfidentsiinosti/" target="_blank" class="underline hover:text-leaf-700">політикою конфіденційності</a> та обробкою персональних даних</span>
+        </label>
+        <button type="submit" class="mt-7 w-full inline-flex items-center justify-center gap-2 rounded-xl bg-leaf px-6 py-4 font-semibold text-ink hover:bg-leaf-600 transition disabled:opacity-60">
+          <span class="btn-label">Отримати розрахунок</span>
+        </button>
+        <p id="form-status" class="mt-4 text-sm text-center" role="status"></p>
+      </form>
+
+      <div id="lead-success" class="hidden rounded-3xl bg-white p-10 text-center shadow-card ring-1 ring-paper-line">
+        <span class="mx-auto grid h-16 w-16 place-items-center rounded-full bg-leaf-50 text-leaf-700"><svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+        <h3 class="mt-6 text-2xl font-bold">Дякуємо! Заявку отримано</h3>
+        <p class="mt-3 text-ink-500">Менеджер зв'яжеться з вами протягом робочого дня. Якщо питання термінове, телефонуйте: +38 (067) 627-43-44.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ ПІДВАЛ ============ -->
+<footer class="bg-paper-200 border-t border-paper-line">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+    <div>
+      <a href="#top" class="inline-block" aria-label="ZIBRANO — на головну">
+        <img src="assets/zibrano-logo.svg" alt="ZIBRANO — Energy Efficient Homes" class="w-[150px] h-auto -ml-1" width="150" height="135" />
+      </a>
+      <p class="mt-4 text-sm text-ink-500">Український виробник каркасних і панельних систем: власне архітектурне бюро та два виробничі майданчики.</p>
+    </div>
+    <div>
+      <h3 class="text-sm font-semibold">Навігація</h3>
+      <ul class="mt-4 space-y-2 text-sm text-ink-500">
+        <li><a href="#projects" class="hover:text-ink">Проєкти</a></li>
+        <li><a href="#features" class="hover:text-ink">Переваги</a></li>
+        <li><a href="#calculator" class="hover:text-ink">Калькулятор</a></li>
+        <li><a href="#cases" class="hover:text-ink">Реалізовані об'єкти</a></li>
+        <li><a href="../" class="hover:text-ink">Склади й виробничі будівлі</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="text-sm font-semibold">Контакти</h3>
+      <ul class="mt-4 space-y-2 text-sm text-ink-500">
+        <li><a href="tel:+380676274344" class="hover:text-ink">+38 (067) 627-43-44</a></li>
+        <li><a href="mailto:sales@zibrano.com.ua" class="hover:text-ink">sales@zibrano.com.ua</a></li>
+        <li><a href="https://zibrano.com.ua" class="hover:text-ink">zibrano.com.ua</a></li>
+        <li>90100, Закарпатська обл., м.&nbsp;Іршава, вул.&nbsp;Карпатської Січі, 29/2</li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="text-sm font-semibold">Напишіть нам</h3>
+      <p class="mt-4 text-sm text-ink-500">+38 (093) 760-13-26</p>
+      <div class="mt-3 flex flex-wrap gap-2">
+        <a href="viber://chat?number=%2B380937601326" class="rounded-lg bg-white px-3 py-2 text-xs font-semibold ring-1 ring-paper-line hover:bg-leaf transition">Viber</a>
+        <a href="https://t.me/+380937601326" target="_blank" rel="noopener" class="rounded-lg bg-white px-3 py-2 text-xs font-semibold ring-1 ring-paper-line hover:bg-leaf transition">Telegram</a>
+        <a href="https://wa.me/380733676598" target="_blank" rel="noopener" class="rounded-lg bg-white px-3 py-2 text-xs font-semibold ring-1 ring-paper-line hover:bg-leaf transition">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+  <div class="border-t border-paper-line">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row gap-3 justify-between text-xs text-ink-500">
+      <p>© <span id="year"></span> ТОВ «ЗІБРАНО» · ЄДРПОУ 44612000</p>
+      <a href="../polityka-konfidentsiinosti/" class="hover:text-ink">Політика конфіденційності</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Нижня панель дій на мобільних -->
+<div id="mobile-cta" style="padding-bottom: max(.75rem, env(safe-area-inset-bottom, 0px))" class="sm:hidden fixed inset-x-0 bottom-0 z-40 translate-y-full transition-transform duration-300 border-t border-paper-line bg-white/95 backdrop-blur p-3 flex gap-2">
+  <a href="tel:+380676274344" class="grid h-12 w-12 shrink-0 place-items-center rounded-xl ring-1 ring-paper-line" aria-label="Зателефонувати"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
+  <a href="#calculator" class="flex-1 grid place-items-center rounded-xl ring-1 ring-paper-line font-semibold text-sm">Розрахувати</a>
+  <a href="#contact" class="flex-1 grid place-items-center rounded-xl bg-leaf text-ink font-semibold text-sm">Консультація</a>
+</div>
+
+<!-- Картка проєкту / об'єкта -->
+<dialog id="project-modal" class="w-[calc(100%-2rem)] max-w-4xl rounded-3xl p-0 shadow-lift bg-white text-ink">
+  <div id="modal-body"></div>
+</dialog>
+
+<script>
+/* =========================================================
+   НАЛАШТУВАННЯ
+   ========================================================= */
+// Куди надсилаються заявки. Порожній рядок вимикає канал.
+const LEADS = {
+  telegram: '',          // Cloudflare Worker → бот Telegram (worker/zibrano-leads.js)
+  email: 'https://formsubmit.co/ajax/sales@zibrano.com.ua',          // FormSubmit, як на zibrano.info
+  emailBackupKey: '8072da1d-73d5-4316-a323-977c0e8a3866',            // Web3Forms — запасний канал пошти (публічний ключ форми)
+};
+
+const PHOTO = name => `assets/photos/${name}.jpg`;
+const fmt = new Intl.NumberFormat('uk-UA');
+
+/* =========================================================
+   ДАНІ З КАТАЛОГУ ПРОЄКТІВ ГУРТОЖИТКІВ
+   ========================================================= */
+const STATUS = { built: ['Реалізовано', 'chip-built'], concept: ['Концепція', 'chip-concept'], working: ['Робочий проєкт', 'chip-concept'] };
+
+const PROJECTS = [
+  { id: 't1', name: 'Тип 1', kind: 'Багатоквартирний будинок / гуртожиток', status: 'built', area: 745, floors: null, cap: '36–48', capMax: 48, rooms: '12 квартир',
+    photos: [['type1', 'Фото фасаду'], ['type1-kitchen', 'Фото кухні'], ['type1-plan', 'План поверху']],
+    text: 'Малоповерховий багатоквартирний житловий будинок із сучасним і зручним плануванням. Комфортний та енергоефективний, добре підходить для закритих житлових комплексів і гуртожитків. 36 мешканців у квартирах, до 48 — у форматі гуртожитку.' },
+  { id: 't2', name: 'Тип 2', kind: 'Блокований багатоквартирний будинок', status: 'built', area: 423, floors: null, cap: 'до 32', capMax: 32, rooms: '8 квартир',
+    photos: [['type2', 'Фото кварталу'], ['type2-photo', 'Фото фасаду'], ['type2-photo-2', 'Фото двору'], ['type2-plan', 'План поверху']],
+    text: 'Будинки можна блокувати між собою, тому проєкт добре підходить для щільної житлової забудови в невеликому місті.' },
+  { id: 't3', name: 'Тип 3', kind: 'Житлово-комерційний будинок', status: 'built', area: 870, floors: 3, cap: '32–48', capMax: 48, rooms: '12 квартир і 7 офісів',
+    photos: [['type3-photo', 'Фото фасаду'], ['type3-plan', 'План поверху']],
+    text: 'Перший поверх відведено під комерційні приміщення з панорамними вітринами. Монолітний колонно-балковий перший поверх поєднано з дерев’яно-каркасними стінами вище; конструкцію розраховано на сейсмічність 7 балів. Площа 870 м² — два верхні житлові поверхи; 32 мешканці, до 48 — у форматі гуртожитку.' },
+  { id: 't4', name: 'Тип 4', kind: 'Гуртожиток', status: 'built', area: 843, floors: null, cap: '48', capMax: 48, rooms: 'кімнати на 1–2 особи',
+    photos: [['type4-photo', 'Фото фасаду'], ['type4-photo-2', 'Фото двору'], ['type4-plan', 'План поверху']],
+    text: 'Кожні 1–2 кімнати мають спільні санвузол і кухню, тож мешканці зберігають баланс між приватністю й спільним побутом. Додаткова зона відпочинку дає простір для спілкування.' },
+  { id: 'kids', name: 'Дитячий гуртожиток', kind: 'Гуртожиток для дітей', status: 'concept', area: 1246, floors: 2, cap: '36–58', capMax: 58, rooms: '29 кімнат',
+    photos: [['kids', 'Фасади'], ['kids-plan', 'План поверху']],
+    text: 'Безпечний, світлий і затишний гуртожиток, спроєктований спеціально для дітей: компактні спальні кімнати, спільні зони під наглядом і дитячо-орієнтоване планування.' },
+  { id: 'rehab', name: 'Реабілітаційний центр', kind: 'Житловий і реабілітаційний корпус', status: 'concept', area: 579, floors: 2, cap: '24–36', capMax: 36, rooms: '24 кімнати',
+    photos: [['rehab', 'Візуалізація'], ['rehab-2', 'Фасади']],
+    text: 'Головний корпус центру відновлення для працівників Департаменту патрульної поліції, які брали участь у відсічі збройної агресії. Комфортний і доступний житловий та реабілітаційний об’єкт.' },
+  { id: 'yalyna', name: 'Гуртожиток «Ялина»', kind: 'Гуртожиток у горах', status: 'working', area: 487, floors: 2, cap: '24–36', capMax: 36, rooms: '12 кімнат',
+    photos: [['yalyna', 'Візуалізація'], ['yalyna-2', 'План поверху']],
+    text: 'Гуртожиток в урочищі «Ялина», спроєктований для гірської місцевості: теплі, добре утеплені кімнати та спільні зони, просте обслуговування, будинок природно вписується в ландшафт.' },
+];
+
+const CASES = [
+  { id: 'lyceum', name: 'Гуртожиток ліцею', place: 'Ужгородський науковий ліцей', area: 586, floors: 2, cap: '48', capMax: 48, rooms: '12 кімнат / блоків', wide: true,
+    photos: [['lyceum-facade', 'Фото фасаду'], ['lyceum-room', 'Фото кімнати'], ['lyceum-plan', 'План поверху']],
+    text: 'Гуртожиток на території Ужгородського наукового ліцею — частина навчально-тренувальної бази, створеної разом з Українською асоціацією футболу, місцевою владою, громадою та бізнес-партнерами. Безпечний і комфортний дім для юних мешканців.' },
+  { id: 'ardanovo', name: 'Таунхауси «Арданово»', place: 'с. Арданово, Закарпатська обл.', area: 160, floors: 2, cap: '7–10', capMax: 10, rooms: '5 кімнат / блоків', wide: true, reverse: true,
+    photos: [['ardanovo-aerial', 'Фото згори'], ['ardanovo-facade', 'Фото фасаду'], ['ardanovo-plan', 'Плани поверхів']],
+    text: 'Блоковані двоповерхові таунхауси в скандинавському стилі барнхаус: фальцева металева покрівля, теплі фасади з натурального дерева, панорамне скління та накриті вхідні козирки. Кухня-вітальня на першому поверсі, окремі спальні нагорі.' },
+];
+// Фото збудованих будинків за типовими проєктами (лише реальні фото, без рендерів)
+const BUILT_PHOTOS = [
+  ['type2', 't2', 'Тип 2'], ['type1', 't1', 'Тип 1'], ['type4-photo', 't4', 'Тип 4'],
+  ['type3-photo', 't3', 'Тип 3'], ['type2-photo', 't2', 'Тип 2'], ['type4-photo-2', 't4', 'Тип 4'],
+];
+const ALL = Object.fromEntries([...PROJECTS, ...CASES].map(p => [p.id, p]));
+
+/* =========================================================
+   ДЛЯ КОГО
+   ========================================================= */
+// Фото — лише збудовані об'єкти
+const USECASES = [
+  { title: 'Житло для працівників', text: 'Квартири й кімнати для персоналу підприємств та їхніх сімей поруч із виробництвом.', example: 'Тип 1: 12 квартир, до 48 осіб', ref: 't1', photo: 'type1' },
+  { title: 'Студентські й ліцейні гуртожитки', text: 'Кімнати на 1–2 особи з блоками санвузлів і кухонь, зони відпочинку та навчання.', example: 'Ліцей, Ужгород', ref: 'lyceum', photo: 'lyceum-room' },
+  { title: 'Соціальне та інституційне житло', text: 'Житло для громад, ВПО й установ: доступне планування, двір і дитячий майданчик.', example: 'Тип 4: 48 осіб', ref: 't4', photo: 'type4-photo-2' },
+  { title: 'Вахтові та гірські бази', text: 'Компактні будинки на 7–36 осіб для віддалених об’єктів, баз відпочинку й туризму.', example: 'Таунхауси «Арданово»', ref: 'ardanovo', photo: 'ardanovo-facade' },
+];
+document.getElementById('usecase-grid').innerHTML = USECASES.map((u, i) => `
+  <button type="button" data-open="${u.ref}" class="group relative isolate flex aspect-[4/3] sm:aspect-[3/4] flex-col justify-end overflow-hidden rounded-3xl text-left shadow-card focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-leaf/50" data-reveal style="--d:${i * 70}ms">
+    <img src="${PHOTO(u.photo)}" alt="" class="absolute inset-0 -z-10 h-full w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy" />
+    <span class="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/40 to-black/0"></span>
+    <span class="p-6 text-white">
+      <span class="block text-xl font-bold leading-snug">${u.title}</span>
+      <span class="mt-2 block text-sm text-white/85">${u.text}</span>
+      <span class="mt-4 inline-flex items-center gap-2 rounded-full bg-white/95 px-3 py-1.5 text-xs font-semibold text-ink transition group-hover:bg-leaf">${u.example} <span aria-hidden="true">→</span></span>
+    </span>
+  </button>`).join('');
+
+/* =========================================================
+   КАТАЛОГ ПРОЄКТІВ
+   ========================================================= */
+const specRows = p => [
+  ['Місткість', p.cap + ' осіб'],
+  ['Площа', fmt.format(p.area) + ' м²'],
+  ...(p.floors ? [['Поверхів', p.floors]] : []),
+  ['Планування', p.rooms],
+];
+
+const grid = document.getElementById('project-grid');
+grid.innerHTML = PROJECTS.map((p, i) => `
+  <article data-cat="${p.status === 'built' ? 'built' : 'concept'}" class="project card-hover flex flex-col overflow-hidden rounded-2xl bg-white shadow-card ring-1 ring-paper-line" data-reveal style="--d:${(i % 3) * 70}ms">
+    <div class="relative aspect-[16/10] overflow-hidden bg-paper-200">
+      <img src="${PHOTO(p.photos[0][0])}" alt="${p.name}: ${p.photos[0][1].toLowerCase()}" class="zoom h-full w-full object-cover" loading="lazy" />
+      <span class="chip ${STATUS[p.status][1]} absolute left-4 top-4">${STATUS[p.status][0]}</span>
+    </div>
+    <div class="flex flex-1 flex-col p-6">
+      <p class="text-xs font-semibold uppercase tracking-wider text-ink-500">${p.kind}</p>
+      <h3 class="mt-1 text-xl font-bold">${p.name}</h3>
+      <dl class="mt-4 mb-6 divide-y divide-paper-line rounded-xl bg-paper px-4 text-sm">
+        ${specRows(p).map(([k, v]) => `<div class="flex justify-between gap-3 py-2.5"><dt class="text-ink-500">${k}</dt><dd class="text-right font-semibold">${v}</dd></div>`).join('')}
+      </dl>
+      <button type="button" data-open="${p.id}" class="mt-auto inline-flex w-full items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-semibold ring-1 ring-ink hover:bg-ink hover:text-white transition">
+        Детальніше / Запитати проєкт
+      </button>
+    </div>
+  </article>`).join('');
+
+document.getElementById('project-filters').addEventListener('click', e => {
+  const btn = e.target.closest('[data-filter]');
+  if (!btn) return;
+  document.querySelectorAll('#project-filters [data-filter]').forEach(b => b.setAttribute('aria-selected', b === btn));
+  const f = btn.dataset.filter;
+  grid.querySelectorAll('.project').forEach(card => { card.hidden = !(f === 'all' || card.dataset.cat === f); });
+});
+
+/* =========================================================
+   РЕАЛІЗОВАНІ ОБ'ЄКТИ
+   ========================================================= */
+document.getElementById('case-grid').innerHTML = CASES.map((c, i) => `
+  <article class="card-hover overflow-hidden rounded-3xl bg-white shadow-card ring-1 ring-paper-line ${c.wide ? 'lg:grid lg:grid-cols-2' : ''}" data-reveal style="--d:${(i % 2) * 80}ms">
+    <div class="relative overflow-hidden bg-paper-200 ${c.wide ? 'aspect-[4/3] lg:aspect-auto lg:h-full' : 'aspect-[16/9]'} ${c.reverse ? 'lg:order-last' : ''}">
+      <img src="${PHOTO(c.photos[0][0])}" alt="${c.name}: ${c.photos[0][1].toLowerCase()}" class="zoom h-full w-full object-cover" loading="lazy" />
+      <span class="chip chip-built absolute left-4 top-4">Збудовано</span>
+    </div>
+    <div class="p-6 sm:p-8 flex flex-col">
+      <p class="text-sm text-ink-500">${c.place}</p>
+      <h3 class="mt-1 text-2xl font-bold">${c.name}</h3>
+      <dl class="mt-5 grid grid-cols-3 gap-3 tabular-nums">
+        <div class="flex flex-col"><dt class="text-xs text-ink-500">м² площі</dt><dd class="order-first text-2xl font-bold">${fmt.format(c.area)}</dd></div>
+        <div class="flex flex-col"><dt class="text-xs text-ink-500">мешканців</dt><dd class="order-first text-2xl font-bold">${c.cap}</dd></div>
+        <div class="flex flex-col"><dt class="text-xs text-ink-500">${c.floors === 1 ? 'поверх' : 'поверхи'}</dt><dd class="order-first text-2xl font-bold">${c.floors}</dd></div>
+      </dl>
+      <p class="mt-5 text-ink-500">${c.text}</p>
+      ${c.wide ? `<div class="mt-6 grid grid-cols-2 gap-2">${c.photos.slice(1).filter(([n]) => !n.endsWith('plan')).slice(0, 2).map(([n, l]) => `<img src="${PHOTO(n)}" alt="${c.name}: ${l.toLowerCase()}" class="aspect-[4/3] w-full rounded-xl object-cover" loading="lazy" />`).join('')}</div>` : ''}
+      <button type="button" data-open="${c.id}" class="mt-6 self-start text-sm font-semibold text-leaf-700 hover:underline underline-offset-4">Фото та планування →</button>
+    </div>
+  </article>`).join('');
+
+document.getElementById('built-grid').innerHTML = BUILT_PHOTOS.map(([photo, id, label], i) => `
+  <button type="button" data-open="${id}" class="group relative overflow-hidden rounded-2xl bg-paper-200 aspect-[4/3] text-left" data-reveal style="--d:${(i % 3) * 60}ms">
+    <img src="${PHOTO(photo)}" alt="Збудований будинок ${label}: фото" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy" />
+    <span class="absolute left-3 bottom-3 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold shadow-sm">${label} · фото об’єкта</span>
+  </button>`).join('');
+
+/* =========================================================
+   КАРТКА ПРОЄКТУ (модальне вікно з галереєю)
+   ========================================================= */
+const modal = document.getElementById('project-modal');
+function openItem(id) {
+  const p = ALL[id];
+  if (!p) return;
+  const isCase = CASES.includes(p);
+  const [chipLabel, chipCls] = isCase ? ['Збудовано', 'chip-built'] : STATUS[p.status];
+  document.getElementById('modal-body').innerHTML = `
+    <div class="relative bg-paper-200">
+      <img id="m-main" src="${PHOTO(p.photos[0][0])}" alt="${p.name}: ${p.photos[0][1].toLowerCase()}" class="h-[46vh] max-h-[460px] w-full object-contain" />
+      <button type="button" data-close class="absolute right-4 top-4 grid h-10 w-10 place-items-center rounded-full bg-white shadow hover:bg-leaf transition" aria-label="Закрити"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="flex gap-2 overflow-x-auto px-6 pt-4 sm:px-10">
+      ${p.photos.map(([n, l], i) => `<button type="button" data-photo="${n}" data-label="${l}" class="thumb shrink-0 overflow-hidden rounded-lg ring-2 ${i ? 'ring-transparent' : 'ring-leaf'}" aria-label="Показати: ${l.toLowerCase()}"><img src="${PHOTO(n)}" alt="" class="h-16 w-24 object-cover" /></button>`).join('')}
+    </div>
+    <div class="p-6 sm:p-10 pt-6 sm:pt-6">
+      <span class="chip ${chipCls}">${chipLabel}</span>
+      <h3 class="mt-3 text-3xl font-bold">${p.name}</h3>
+      <p class="mt-1 text-ink-500">${isCase ? p.place : p.kind}</p>
+      <div class="mt-6 grid gap-8 sm:grid-cols-2">
+        <dl class="divide-y divide-paper-line text-sm">
+          ${specRows(p).map(([k, v]) => `<div class="flex justify-between gap-4 py-2.5"><dt class="text-ink-500">${k}</dt><dd class="font-semibold text-right">${v}</dd></div>`).join('')}
+          <div class="flex justify-between gap-4 py-2.5"><dt class="text-ink-500">Технологія</dt><dd class="font-semibold text-right">Каркасно-панельна</dd></div>
+        </dl>
+        <p class="text-ink-500">${p.text}</p>
+      </div>
+      <div class="mt-8 flex flex-col sm:flex-row gap-3">
+        <button type="button" data-request class="flex-1 rounded-xl bg-leaf px-6 py-4 font-semibold text-ink hover:bg-leaf-600 transition">${isCase ? 'Хочу схожий об’єкт' : 'Запитати проєкт і вартість'}</button>
+        <button type="button" data-close class="rounded-xl px-6 py-4 font-semibold ring-1 ring-paper-line hover:ring-ink-400 transition">Закрити</button>
+      </div>
+    </div>`;
+  const thumbs = modal.querySelectorAll('.thumb');
+  thumbs.forEach(t => t.addEventListener('click', () => {
+    const img = modal.querySelector('#m-main');
+    img.src = PHOTO(t.dataset.photo); img.alt = `${p.name}: ${t.dataset.label.toLowerCase()}`;
+    thumbs.forEach(x => { x.classList.toggle('ring-leaf', x === t); x.classList.toggle('ring-transparent', x !== t); });
+  }));
+  modal.querySelector('[data-request]').onclick = () => {
+    modal.close();
+    prefillLead({ people: p.capMax, comment: `Цікавить ${isCase ? 'об’єкт, схожий на' : 'проєкт'} «${p.name}» (${p.cap} осіб, ${fmt.format(p.area)} м²).` });
+  };
+  if (!modal.open) modal.showModal();
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-open]'); if (b) openItem(b.dataset.open); });
+modal.addEventListener('click', e => { if (e.target === modal || e.target.closest('[data-close]')) modal.close(); });
+
+/* =========================================================
+   ПЕРЕВАГИ (вкладки, текст з каталогу)
+   ========================================================= */
+const FEATURES = [
+  { title: 'Швидке зведення', lead: 'Під ключ за кілька місяців: панелі виготовляються на заводі, а монтаж на об’єкті йде цілий рік без сезонних затримок.', points: ['Заводське виробництво паралельно з підготовкою ділянки', 'Цілорічний монтаж', 'Мінімум мокрих процесів на майданчику'] },
+  { title: 'Економічність', lead: 'Прогнозований бюджет і нижча вартість будівництва, ніж у цегляних будівель.', points: ['Кошторис фіксується після проєктування', 'Менше робіт на майданчику', 'Нижчі витрати на опалення та охолодження'] },
+  { title: 'Енергоефективність', lead: 'Тепло взимку, прохолодно влітку — низькі витрати на опалення та охолодження.', points: ['Утеплений каркас', 'Заводська точність стиків панелей'] },
+  { title: 'Масштабованість', lead: 'Від компактних будинків на 10 осіб до великих багатоповерхових комплексів. Будинки можна блокувати між собою.', points: ['Типові проєкти на 10–58 мешканців', 'Блокування корпусів для щільної забудови'], stats: [['10–58', 'місць у проєктах каталогу'], ['1–4', 'поверхи']] },
+  { title: 'Сейсмостійкість', lead: 'Легкий каркас гнучко працює під навантаженнями, тож будинки надійні в сейсмічно активних регіонах.', points: ['Конструкції розраховуються на сейсмічність до 7 балів', 'Можливе зведення 3- та 4-поверхових будівель'], stats: [['7 балів', 'розрахункова сейсмічність'], ['+150 $/м²', 'для 3–4 поверхів (протипожежні рішення)']] },
+  { title: 'Комфорт і приватність', lead: 'Продумане планування кімнат, спільні кухні та санвузли, зони відпочинку.', points: ['Кімнати на 1–2 особи', 'Санвузол і кухня на 1–2 кімнати', 'Спільні зони для спілкування'] },
+  { title: 'Екологічність', lead: 'Безпечні для здоров’я матеріали та дерев’яний каркас.', points: ['Дерев’яний несучий каркас', 'Сухий монтаж на майданчику'] },
+];
+const tabs = document.getElementById('feature-tabs');
+const panel = document.getElementById('feature-panel');
+tabs.innerHTML = FEATURES.map((f, i) => `
+  <button type="button" role="tab" data-i="${i}" aria-selected="${i === 0}" class="snap-start shrink-0 lg:w-full flex items-center justify-between gap-4 rounded-xl px-4 py-3 text-left font-semibold text-ink-500 ring-1 ring-transparent hover:bg-paper aria-selected:bg-paper aria-selected:text-ink aria-selected:ring-paper-line transition">
+    <span class="whitespace-nowrap">${f.title}</span>
+    <span class="hidden lg:block h-2 w-2 rounded-full" data-dot></span>
+  </button>`).join('');
+function showFeature(i) {
+  const f = FEATURES[i];
+  tabs.querySelectorAll('[role=tab]').forEach(t => {
+    const on = t.dataset.i == i;
+    t.setAttribute('aria-selected', on);
+    t.querySelector('[data-dot]').classList.toggle('bg-leaf', on);
+  });
+  panel.innerHTML = `
+    <h3 class="text-2xl font-bold">${f.title}</h3>
+    <p class="mt-3 text-ink-500">${f.lead}</p>
+    <ul class="mt-5 space-y-2.5">${f.points.map(p => `<li class="flex gap-3"><svg class="mt-1 w-4 h-4 shrink-0 text-leaf-700" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>${p}</li>`).join('')}</ul>
+    ${f.stats ? `<div class="mt-6 grid grid-cols-2 gap-3">${f.stats.map(([v, l]) => `<div class="rounded-2xl bg-white p-4 ring-1 ring-paper-line"><div class="text-2xl font-bold">${v}</div><div class="text-xs text-ink-500">${l}</div></div>`).join('')}</div>` : ''}`;
+}
+tabs.addEventListener('click', e => { const t = e.target.closest('[role=tab]'); if (t) showFeature(+t.dataset.i); });
+showFeature(0);
+
+/* =========================================================
+   КАЛЬКУЛЯТОР
+   Площа на мешканця — з реалізованих проєктів каталогу.
+   ========================================================= */
+const FORMATS = {
+  compact: { name: 'Квартирний', m2: 8.1,  hint: 'як «Тячів»: 452 м² на 56 осіб' },
+  block:   { name: 'Блочний',    m2: 12.2, hint: 'як гуртожиток ліцею: 586 м² на 48 осіб' },
+  comfort: { name: 'Комфорт',    m2: 17.6, hint: 'як Тип 4: 843 м² на 48 осіб' },
+};
+const FLOORS = { low: { name: '1–2 поверхи', perBuilding: 56 }, tall: { name: '3–4 поверхи', perBuilding: 96 } };
+const est = { people: 48, format: 'block', floors: 'low' };
+const estForm = document.getElementById('estimator');
+const range = document.getElementById('est-people');
+const num = document.getElementById('est-people-num');
+
+document.getElementById('est-formats').innerHTML = Object.entries(FORMATS).map(([k, f]) => `
+  <label class="relative flex cursor-pointer flex-col rounded-xl bg-white p-4 ring-1 ring-paper-line hover:ring-ink-400 has-[:checked]:ring-2 has-[:checked]:ring-leaf has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ink transition">
+    <input type="radio" name="format" value="${k}" class="sr-only" ${k === est.format ? 'checked' : ''} />
+    <span class="font-semibold">${f.name}</span>
+    <span class="mt-1 text-xs text-ink-500">${f.hint}</span>
+    <span class="mt-3 text-xs font-semibold text-leaf-700">≈ ${String(f.m2).replace('.', ',')} м² на особу</span>
+  </label>`).join('');
+document.getElementById('est-floors').innerHTML = Object.entries(FLOORS).map(([k, f]) => `
+  <label class="cursor-pointer">
+    <input type="radio" name="floors" value="${k}" class="peer sr-only" ${k === est.floors ? 'checked' : ''} />
+    <span class="block rounded-lg px-2 py-2.5 text-center text-sm font-semibold text-ink-500 peer-checked:bg-ink peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-leaf transition">${f.name}</span>
+  </label>`).join('');
+
+// Найменший проєкт каталогу, що вміщує n мешканців; інакше — кілька будинків Тип 4
+function similarProject(n, buildings) {
+  const fit = [...PROJECTS, ...CASES].filter(p => p.capMax >= n).sort((a, b) => a.capMax - b.capMax || a.area - b.area)[0];
+  if (fit) return { id: fit.id, label: `${fit.name} — до ${fit.capMax} осіб` };
+  return { id: 't4', label: `Комплекс із ${buildings} будинків на основі Тип 4` };
+}
+
+let lastEstimate = null;
+function calc() {
+  const f = FORMATS[est.format], fl = FLOORS[est.floors], n = est.people;
+  const area = n * f.m2;
+  const months = area <= 600 ? '3–4' : area <= 1500 ? '4–6' : area <= 3000 ? '6–8' : '8–12';
+  const buildings = Math.max(1, Math.ceil(n / fl.perBuilding));
+  const sim = similarProject(n, buildings);
+
+  document.getElementById('res-area').textContent = fmt.format(Math.round(area)) + ' м²';
+  document.getElementById('res-per-place').textContent = `≈ ${String(f.m2).replace('.', ',')} м² на мешканця, ${f.hint}`;
+  document.getElementById('res-time').textContent = `${months} міс.`;
+  document.getElementById('res-units').textContent = buildings;
+  const simBtn = document.getElementById('res-similar');
+  simBtn.textContent = sim.label; simBtn.dataset.open = sim.id;
+  range.style.setProperty('--p', ((n - range.min) / (range.max - range.min) * 100) + '%');
+
+  lastEstimate = { people: n, format: f.name, floors: fl.name, area: Math.round(area), months, similar: sim.label };
+}
+range.addEventListener('input', () => { est.people = +range.value; num.value = range.value; calc(); });
+num.addEventListener('input', () => { const v = Math.max(10, Math.min(500, +num.value || 10)); est.people = v; range.value = v; calc(); });
+num.addEventListener('blur', () => { num.value = est.people; });
+estForm.addEventListener('change', e => {
+  if (e.target.name === 'format') est.format = e.target.value;
+  if (e.target.name === 'floors') est.floors = e.target.value;
+  calc();
+});
+document.getElementById('est-cta').addEventListener('click', () => {
+  const e = lastEstimate;
+  track('calc', { people: e.people, area: e.area });
+  prefillLead({ people: e.people, comment: `Розрахунок з калькулятора: ${e.people} осіб, формат «${e.format}», ${e.floors}, ≈${fmt.format(e.area)} м², ${e.months} міс. Схожий проєкт: ${e.similar}.` });
+});
+calc();
+
+/* =========================================================
+   ФОРМА ЗАЯВКИ
+   ========================================================= */
+const form = document.getElementById('lead-form');
+function prefillLead({ people, comment }) {
+  if (people) form.people.value = people;
+  if (comment) form.comment.value = comment;
+  document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+  setTimeout(() => form.name.focus({ preventScroll: true }), 700);
+}
+form.phone.addEventListener('input', () => { form.phone.value = form.phone.value.replace(/[^\d+()\-\s]/g, ''); });
+
+function validate() {
+  let ok = true;
+  [[form.name, form.name.value.trim().length >= 2], [form.phone, form.phone.value.replace(/\D/g, '').length >= 10]].forEach(([el, valid]) => {
+    el.classList.toggle('invalid', !valid);
+    el.nextElementSibling.classList.toggle('hidden', valid);
+    if (!valid && ok) { el.focus(); ok = false; }
+  });
+  if (ok && !form.consent.checked) { document.getElementById('form-status').textContent = 'Поставте позначку згоди на обробку даних.'; ok = false; }
+  return ok;
+}
+
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const status = document.getElementById('form-status');
+  status.textContent = '';
+  if (form.company_site.value) return;           // бот
+  if (!validate()) return;
+
+  const params = new URLSearchParams(location.search);
+  const payload = {
+    name: form.name.value.trim(), phone: form.phone.value.trim(), people: form.people.value || null,
+    comment: form.comment.value.trim(), estimate: lastEstimate,
+    utm: { ...firstVisitSource(), ...Object.fromEntries([...params].filter(([k]) => k.startsWith('utm_') || k === 'gclid')) },
+    page: location.href, sent_at: new Date().toISOString(),
+  };
+  const btn = form.querySelector('[type=submit]');
+  btn.disabled = true; btn.querySelector('.btn-label').textContent = 'Надсилаємо…';
+
+  // Telegram і пошта йдуть паралельно; заявку прийнято, якщо дійшла хоча б одним каналом
+  const results = await Promise.allSettled([sendTelegram(payload), sendEmail(payload)]);
+  if (results.some(r => r.status === 'fulfilled')) {
+    form.classList.add('hidden');
+    document.getElementById('lead-success').classList.remove('hidden');
+    track('lead', { form: 'hurtozhytky', people: payload.people || 0 });
+  } else {
+    status.textContent = 'Не вдалося надіслати заявку. Зателефонуйте нам: +38 (067) 627-43-44.';
+    btn.disabled = false; btn.querySelector('.btn-label').textContent = 'Отримати розрахунок';
+  }
+});
+
+function postJSON(url, data, timeout = 15000) {
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), timeout);
+  return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data), signal: ctl.signal })
+    .finally(() => clearTimeout(timer));
+}
+
+async function sendTelegram(p) {
+  if (!LEADS.telegram) throw new Error('off');
+  const r = await postJSON(LEADS.telegram, p);
+  if (!r.ok) throw new Error(r.status);
+}
+
+// Поля листа — українською, як їх побачить відділ продажів
+function emailFields(p) {
+  const e = p.estimate;
+  return {
+    "Ім'я": p.name, 'Телефон': p.phone, 'Кількість людей': p.people || '—', 'Коментар': p.comment || '—',
+    'Калькулятор': e ? `${e.people} осіб, ${e.format}, ${e.floors}, ≈${e.area} м², ${e.months} міс., схожий: ${e.similar}` : '—',
+    'UTM': Object.entries(p.utm).map(([k, v]) => `${k}=${v}`).join(', ') || '—',
+    'Сторінка': p.page,
+  };
+}
+
+async function sendEmail(p) {
+  const fields = emailFields(p);
+  try {
+    if (!LEADS.email) throw new Error('off');
+    const r = await postJSON(LEADS.email, { _subject: `Заявка: гуртожитки (${location.hostname})`, _template: 'table', _captcha: 'false', ...fields });
+    const j = await r.json();
+    if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || r.status);
+  } catch (err) {
+    if (!LEADS.emailBackupKey) throw err;
+    const r = await postJSON('https://api.web3forms.com/submit', { access_key: LEADS.emailBackupKey, subject: `Заявка: гуртожитки (${location.hostname}) — запасний канал`, from_name: location.hostname, ...fields });
+    const j = await r.json();
+    if (!r.ok || !j.success) throw new Error(j.message || r.status);
+  }
+}
+
+// Аналітика: zbEvent з assets/zb.js на zibrano.info (GA4, Google Ads); без нього — лише dataLayer
+function track(kind, params) {
+  if (window.zbEvent) window.zbEvent(kind, params);
+  else (window.dataLayer = window.dataLayer || []).push({ event: 'zb_' + kind, ...params });
+}
+
+// Джерело першого візиту (UTM, gclid), яке zb.js зберігає на 30 днів
+function firstVisitSource() {
+  try {
+    const s = JSON.parse(localStorage.getItem('zb_src') || 'null');
+    return s && Date.now() - s.t < 30 * 864e5 ? s.v : {};
+  } catch { return {}; }
+}
+
+// Кліки по телефону й месенджерах — конверсія «Контакт»
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="tel:"], a[href^="viber:"], a[href*="t.me/"], a[href*="wa.me/"]');
+  if (a) track('contact', { channel: a.href.split(':')[0] === 'tel' ? 'phone' : a.textContent.trim() || a.hostname });
+});
+
+/* =========================================================
+   ІНТЕРФЕЙС: меню, шапка, поява блоків
+   ========================================================= */
+document.getElementById('year').textContent = new Date().getFullYear();
+
+const burger = document.getElementById('burger'), mnav = document.getElementById('mobile-nav');
+burger.addEventListener('click', () => { const open = mnav.classList.toggle('hidden') === false; burger.setAttribute('aria-expanded', open); });
+mnav.addEventListener('click', e => { if (e.target.closest('a')) { mnav.classList.add('hidden'); burger.setAttribute('aria-expanded', false); } });
+
+const header = document.getElementById('header'), mcta = document.getElementById('mobile-cta');
+const onScroll = () => {
+  const y = window.scrollY;
+  header.classList.toggle('border-paper-line', y > 10);
+  header.classList.toggle('border-transparent', y <= 10);
+  const contactTop = document.getElementById('contact').getBoundingClientRect().top;
+  mcta.classList.toggle('translate-y-full', !(y > 600 && contactTop > window.innerHeight * 0.6));
+};
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+
+const io = new IntersectionObserver(entries => entries.forEach(en => {
+  if (!en.isIntersecting) return;
+  en.target.classList.add('in');
+  io.unobserve(en.target);
+}), { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('[data-reveal]').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
